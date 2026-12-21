@@ -1,0 +1,109 @@
+<UserControl x:Class="CapsWriter.App.Settings.Pages.DictionaryPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:controls="clr-namespace:CapsWriter.App.Controls">
+    <UserControl.Resources>
+        <ItemsPanelTemplate x:Key="TermFlow">
+            <WrapPanel ItemWidth="220" />
+        </ItemsPanelTemplate>
+    </UserControl.Resources>
+    <StackPanel Margin="28,24,28,32">
+        <TextBlock Text="词典" Style="{StaticResource PageTitle}" />
+        <TextBlock Text="让 AI 润色记住你常用的人名、产品名和专业术语。" Style="{StaticResource PageSubtitle}" />
+
+        <Border Style="{StaticResource SettingsCard}" Padding="20,18">
+            <StackPanel>
+                <TextBlock Text="添加常用词" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource GlassTextBrush}" />
+                <TextBlock Text="填写你希望输出的正确写法，例如 MI300X 或 Qwen3-ASR。" Style="{StaticResource SecondaryText}" Margin="0,6,0,12" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ui:TextBox x:Name="AddBox" PlaceholderText="输入词条，回车添加" KeyDown="OnAddKey" TextChanged="OnAddTextChanged"
+                                AutomationProperties.Name="新词条" />
+                    <ui:Button Grid.Column="1" x:Name="AddButton" Content="添加" Appearance="Primary" Icon="{ui:SymbolIcon Add20}"
+                               Margin="8,0,0,0" Click="OnAdd" />
+                </Grid>
+                <TextBlock x:Name="AddError" Margin="2,6,0,0" FontSize="12" Visibility="Collapsed"
+                           TextWrapping="Wrap" Foreground="{DynamicResource SystemFillColorCriticalBrush}" />
+            </StackPanel>
+        </Border>
+
+        <TextBlock x:Name="CountText" Style="{StaticResource SectionLabel}" />
+        <TextBlock Text="点词条编辑写法、常见误识别和说明。" Style="{StaticResource SecondaryText}" Margin="0,0,0,12" />
+
+        <ItemsControl x:Name="Terms" ItemsPanel="{StaticResource TermFlow}" Focusable="False">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource Chip}" ToolTip="{Binding Details}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Button Background="Transparent" BorderThickness="0" Padding="12,0,4,0" HorizontalContentAlignment="Left"
+                                    Click="OnEdit" Cursor="Hand" AutomationProperties.Name="{Binding EditName}">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="Transparent" Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Left" />
+                                        </Border>
+                                    </ControlTemplate>
+                                </Button.Template>
+                                <TextBlock Text="{Binding Display}" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                            </Button>
+                            <ui:Button Grid.Column="1" Style="{StaticResource IconButton}" Margin="0,0,3,0" Click="OnDelete"
+                                       Icon="{ui:SymbolIcon Delete16}" ToolTip="删除" AutomationProperties.Name="{Binding DeleteName}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <ui:Button x:Name="MoreButton" Margin="0,2,0,0" Click="OnMore" />
+
+        <TextBlock Text="自动学习" Style="{StaticResource SectionLabel}" />
+        <Border Style="{StaticResource SettingsCard}">
+            <StackPanel>
+                <controls:SettingRow IsFirst="True" Title="从听写和语音纠错中自动学习"
+                                     Description="听写按天学习；选中文字纠错后在后台学习可靠的误识别，直接用于后续润色；学错的可以在下面删掉">
+                    <ui:ToggleSwitch x:Name="LearnSwitch" OnContent="开" OffContent="关" LabelPosition="Left" Checked="OnLearnChanged" Unchecked="OnLearnChanged"
+                                     AutomationProperties.Name="从听写和语音纠错中自动学习" />
+                </controls:SettingRow>
+                <controls:SettingRow Title="立即学习" Description="现在就看一遍最近的听写和语音纠错">
+                    <ui:Button x:Name="LearnButton" Content="立即学习" Click="OnLearnNow" />
+                </controls:SettingRow>
+                <Border BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}" Padding="16,14,16,6">
+                    <StackPanel>
+                        <ItemsControl x:Name="Learned" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource LearnedChip}" Height="Auto" MinHeight="48" Margin="0,0,0,8" Padding="0,6" ToolTip="{Binding Details}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Margin="12,0,8,0" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Display}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                                                <TextBlock Text="{Binding Sub}" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                                            </StackPanel>
+                                            <ui:Button Grid.Column="1" Style="{StaticResource IconButton}" Click="OnAdopt" Icon="{ui:SymbolIcon Add16}"
+                                                       ToolTip="加入词典" AutomationProperties.Name="{Binding AdoptName}" />
+                                            <ui:Button Grid.Column="2" Style="{StaticResource IconButton}" Margin="0,0,6,0" Click="OnDeleteLearned"
+                                                       Icon="{ui:SymbolIcon Delete16}" ToolTip="删除" AutomationProperties.Name="{Binding DeleteName}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock x:Name="LearnedEmpty" Style="{StaticResource SecondaryText}" Margin="0,0,0,10" Visibility="Collapsed"
+                                   Text="自动学习到的新词会出现在这里，可以加入词典或删掉。" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

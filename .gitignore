@@ -1,0 +1,85 @@
+# .NET build, IDE state and test output
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*_wpftmp.csproj
+*.suo
+*.rsuser
+*.userosscache
+*.sln.docstates
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# Generated packages and loose build binaries
+/artifacts/
+/publish/
+*.exe
+*.dll
+*.pdb
+*.nupkg
+*.snupkg
+*.msix
+*.msixbundle
+*.deps.json
+*.runtimeconfig.json
+
+# Downloaded dependencies (keep this anchored: src/CapsWriter.Asr/Native is source)
+/native/
+
+# Local credentials and runtime data
+.env
+.env.*
+!.env.example
+!.env.template
+/config.json
+/config.*.json
+/models/
+/history/
+/logs/
+/backup/
+/recordings/
+/20[0-9][0-9]/
+*.gguf
+*.onnx
+*.onnx_data
+
+# Python environment and scratch output of tools/golden
+tools/golden/.env/
+tools/golden/out/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local scratch files
+/.codex-remote-attachments/
+*.log
+*.tmp
+*.temp
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Personal test data and recordings
+/voice/
+/memory/
+/samples/
+/tests/*/Data/real_dictations.json
+/tests/*/Data/polish_guard_real.json
+/tests/*/Data/polish_guard_model.json
+/tests/*/Golden/*_user.json
+/tests/*/Golden/config_v*.json
+/tests/*/Golden/memory.json
+/tests/*/Golden/asr.json
+/tests/*/Golden/*.bin
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.pem
+*.pfx
+*.key

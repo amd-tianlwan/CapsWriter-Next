@@ -1,0 +1,353 @@
+{
+  "hotwords": "\n# 中文热词\n撒贝宁\n康辉\n周涛\n乐清\n东方财富\n科大讯飞\n\n# 英文热词\nCapsWriter\nPython\nMicrosoft\niPhone\n7-Zip\n\n# 杂项\nClaude | Cloud\nBilibili\nMicrosoft\n麦当劳\n肯德基\nVsCode\n七浦路\n句子\n错误 ~~~ 对错\n",
+  "threshold": 0.85,
+  "similar": 0.6,
+  "cases": [
+    {
+      "in": "我非常喜欢撒贝你说的新闻",
+      "out": "我非常喜欢撒贝你说的新闻",
+      "matches": [],
+      "similars": [
+        [
+          "撒贝你",
+          "撒贝宁",
+          0.8333333333333334
+        ]
+      ]
+    },
+    {
+      "in": "康灰是央视著名主持人",
+      "out": "康辉是央视著名主持人",
+      "matches": [
+        [
+          "康灰",
+          "康辉",
+          1
+        ]
+      ],
+      "similars": [
+        [
+          "康灰",
+          "康辉",
+          1
+        ]
+      ]
+    },
+    {
+      "in": "今天天气真不错",
+      "out": "今天天气真不错",
+      "matches": [],
+      "similars": []
+    },
+    {
+      "in": "在月清这个地方",
+      "out": "在乐清这个地方",
+      "matches": [
+        [
+          "月清",
+          "乐清",
+          1
+        ]
+      ],
+      "similars": [
+        [
+          "月清",
+          "乐清",
+          1
+        ]
+      ]
+    },
+    {
+      "in": "东方菜富股票上涨了",
+      "out": "东方财富股票上涨了",
+      "matches": [
+        [
+          "东方菜富",
+          "东方财富",
+          0.9583333333333334
+        ]
+      ],
+      "similars": [
+        [
+          "东方菜富",
+          "东方财富",
+          0.9583333333333334
+        ],
+        [
+          "菜富",
+          "错误",
+          0.6666666666666667
+        ]
+      ]
+    },
+    {
+      "in": "科大迅飞的语音识别",
+      "out": "科大讯飞的语音识别",
+      "matches": [
+        [
+          "科大迅飞",
+          "科大讯飞",
+          1
+        ]
+      ],
+      "similars": [
+        [
+          "科大迅飞",
+          "科大讯飞",
+          1
+        ]
+      ]
+    },
+    {
+      "in": "我想去吃买当劳和啃得鸡",
+      "out": "我想去吃麦当劳和肯德基",
+      "matches": [
+        [
+          "啃得鸡",
+          "肯德基",
+          1
+        ],
+        [
+          "买当劳",
+          "麦当劳",
+          0.9444444444444444
+        ]
+      ],
+      "similars": [
+        [
+          "啃得鸡",
+          "肯德基",
+          1
+        ],
+        [
+          "买当劳",
+          "麦当劳",
+          0.9444444444444444
+        ]
+      ]
+    },
+    {
+      "in": "喜欢刷Bili Bili",
+      "out": "喜欢刷Bilibili",
+      "matches": [
+        [
+          "Bili Bili",
+          "Bilibili",
+          1
+        ]
+      ],
+      "similars": [
+        [
+          "Bili Bili",
+          "Bilibili",
+          1
+        ]
+      ]
+    },
+    {
+      "in": "请把那个锯子发给我一下",
+      "out": "请把那个句子发给我一下",
+      "matches": [
+        [
+          "锯子",
+          "句子",
+          1
+        ]
+      ],
+      "similars": [
+        [
+          "锯子",
+          "句子",
+          1
+        ]
+      ]
+    },
+    {
+      "in": "我很喜欢 cloud",
+      "out": "我很喜欢 Claude",
+      "matches": [
+        [
+          "cloud",
+          "Claude",
+          1
+        ]
+      ],
+      "similars": [
+        [
+          "cloud",
+          "Claude",
+          1
+        ]
+      ]
+    },
+    {
+      "in": "use caps riter to type",
+      "out": "use CapsWriter to type",
+      "matches": [
+        [
+          "caps riter",
+          "CapsWriter",
+          0.9
+        ]
+      ],
+      "similars": [
+        [
+          "caps riter",
+          "CapsWriter",
+          0.9
+        ]
+      ]
+    },
+    {
+      "in": "download pythn code",
+      "out": "download pythn code",
+      "matches": [],
+      "similars": [
+        [
+          "pythn",
+          "Python",
+          0.8333333333333334
+        ],
+        [
+          "code",
+          "VsCode",
+          0.6666666666666667
+        ]
+      ]
+    },
+    {
+      "in": "install micro soft office",
+      "out": "install Microsoft office",
+      "matches": [
+        [
+          "micro soft",
+          "Microsoft",
+          1
+        ]
+      ],
+      "similars": [
+        [
+          "micro soft",
+          "Microsoft",
+          1
+        ]
+      ]
+    },
+    {
+      "in": "my i fone is broken",
+      "out": "my i fone is broken",
+      "matches": [],
+      "similars": [
+        [
+          "i fone",
+          "iPhone",
+          0.6666666666666667
+        ]
+      ]
+    },
+    {
+      "in": "compress with 7 zip",
+      "out": "compress with 7-Zip",
+      "matches": [
+        [
+          "7 zip",
+          "7-Zip",
+          1
+        ]
+      ],
+      "similars": [
+        [
+          "7 zip",
+          "7-Zip",
+          1
+        ]
+      ]
+    },
+    {
+      "in": "这是一个错误",
+      "out": "这是一个错误",
+      "matches": [],
+      "similars": [
+        [
+          "错误",
+          "错误",
+          1
+        ]
+      ]
+    },
+    {
+      "in": "对错误的判断",
+      "out": "对错误的判断",
+      "matches": [],
+      "similars": [
+        [
+          "错误",
+          "错误",
+          1
+        ]
+      ]
+    },
+    {
+      "in": "撒贝宁和康辉还有周涛",
+      "out": "撒贝宁和康辉还有周涛",
+      "matches": [],
+      "similars": [
+        [
+          "撒贝宁",
+          "撒贝宁",
+          1
+        ],
+        [
+          "康辉",
+          "康辉",
+          1
+        ],
+        [
+          "周涛",
+          "周涛",
+          1
+        ]
+      ]
+    },
+    {
+      "in": "7zip和VS code",
+      "out": "7-Zip和VsCode",
+      "matches": [
+        [
+          "VS code",
+          "VsCode",
+          1
+        ],
+        [
+          "7zip",
+          "7-Zip",
+          1
+        ]
+      ],
+      "similars": [
+        [
+          "VS code",
+          "VsCode",
+          1
+        ],
+        [
+          "7zip",
+          "7-Zip",
+          1
+        ]
+      ]
+    },
+    {
+      "in": "去七浦路买衣服",
+      "out": "去七浦路买衣服",
+      "matches": [],
+      "similars": [
+        [
+          "七浦路",
+          "七浦路",
+          1
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+<UserControl x:Class="CapsWriter.App.Settings.ServicePanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:controls="clr-namespace:CapsWriter.App.Controls">
+    <StackPanel>
+        <controls:SettingRow x:Name="ModeRow" Title="全局 AI 服务" Description="听写、文件转录、语音编辑和学习一起切换">
+            <ComboBox x:Name="ModeBox" Width="260" SelectionChanged="OnModeChanged" AutomationProperties.Name="全局 AI 服务">
+                <ComboBoxItem x:Name="LocalOption" Content="本机千问 + DeepSeek Flash" />
+                <ComboBoxItem Content="Codex 直听" />
+            </ComboBox>
+        </controls:SettingRow>
+        <StackPanel x:Name="CodexPanel" Visibility="Collapsed">
+            <controls:SettingRow Title="Codex 模型" Description="松键前可能多次上传录音、选中文字和上下文，消耗账号额度。关闭润色也会上传，取消无法撤回。">
+                <StackPanel Orientation="Horizontal">
+                    <ComboBox x:Name="CodexModelBox" Width="200" DropDownOpened="OnOpenCatalog" SelectionChanged="OnModelChanged" AutomationProperties.Name="Codex 模型" />
+                    <ui:Button Content="刷新" Margin="8,0,0,0" Click="OnRefresh" AutomationProperties.Name="刷新 Codex 模型" />
+                </StackPanel>
+            </controls:SettingRow>
+            <controls:SettingRow Title="跟随官方推荐升级" Description="仅升级到支持音频及所选档位的型号。关闭后锁定当前模型。">
+                <ui:ToggleSwitch x:Name="AutoSwitch" OnContent="开" OffContent="关" LabelPosition="Left"
+                                 Checked="OnFieldCommitted" Unchecked="OnFieldCommitted" AutomationProperties.Name="跟随官方推荐升级" />
+            </controls:SettingRow>
+            <controls:SettingRow Title="推理档位" Description="关闭 AI 润色后仍由 Codex 原样转写，保留英语语法错误和重复。">
+                <StackPanel Orientation="Horizontal">
+                    <ComboBox x:Name="EffortBox" Width="160" DropDownOpened="OnOpenCatalog" SelectionChanged="OnEffortChanged" AutomationProperties.Name="推理档位" />
+                    <ui:Button x:Name="CodexTest" Content="测试连接" Margin="8,0,0,0" Click="OnTest" />
+                </StackPanel>
+            </controls:SettingRow>
+        </StackPanel>
+        <StackPanel x:Name="LocalPanel">
+            <controls:SettingRow x:Name="KeyRow" Title="DeepSeek API key" Description="只保存在这台电脑的 config.json 里">
+
+                <StackPanel Orientation="Horizontal">
+                    <ui:PasswordBox x:Name="KeyBox" Width="250" PlaceholderText="sk-…" PasswordChanged="OnKeyChanged"
+                                    AutomationProperties.Name="API key" />
+                    <ui:Button x:Name="TestButton" Content="测试" Margin="8,0,0,0" Click="OnTest" />
+                </StackPanel>
+            </controls:SettingRow>
+            <controls:SettingRow Title="润色模型" Description="听写润色和语音修改选中文字使用的模型 API ID">
+                <ui:TextBox x:Name="ModelBox" Width="300" TextChanged="OnFieldCommitted"
+                            AutomationProperties.Name="润色模型" />
+            </controls:SettingRow>
+            <controls:SettingRow Title="学习模型" Description="从听写和纠错记录中提取术语；留空跟随润色模型，失败时也会尝试润色模型">
+                <ui:TextBox x:Name="LearnModelBox" Width="300" PlaceholderText="留空跟随润色模型" TextChanged="OnFieldCommitted"
+                            AutomationProperties.Name="学习模型" />
+            </controls:SettingRow>
+            <controls:SettingRow Title="使用其他服务" Description="润色和学习共用服务商、API URL 和 API key">
+                <ToggleButton x:Name="OthersToggle" Width="34" Height="30" Background="Transparent" BorderThickness="0"
+                              Checked="OnOthersToggled" Unchecked="OnOthersToggled" AutomationProperties.Name="使用其他服务">
+                    <ui:SymbolIcon x:Name="Chevron" Symbol="ChevronDown20" RenderTransformOrigin="0.5,0.5">
+                        <ui:SymbolIcon.RenderTransform>
+                            <RotateTransform Angle="0" />
+                        </ui:SymbolIcon.RenderTransform>
+                    </ui:SymbolIcon>
+                </ToggleButton>
+            </controls:SettingRow>
+            <Border x:Name="Others" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}"
+                    Padding="16,12,16,16" Visibility="Collapsed">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="服务商" VerticalAlignment="Center" Margin="0,0,16,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    <ComboBox x:Name="ProviderBox" Grid.Column="1" DisplayMemberPath="Display" SelectionChanged="OnProviderChanged"
+                              AutomationProperties.Name="服务商" />
+                    <TextBlock Grid.Row="1" Text="API URL" VerticalAlignment="Center" Margin="0,8,16,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    <ui:TextBox x:Name="UrlBox" Grid.Row="1" Grid.Column="1" Margin="0,8,0,0" LostFocus="OnFieldCommitted"
+                                AutomationProperties.Name="API URL" />
+                </Grid>
+            </Border>
+        </StackPanel>
+        <TextBlock x:Name="TestResult" Margin="16,4,16,12" FontSize="12" TextWrapping="Wrap" Visibility="Collapsed" />
+    </StackPanel>
+</UserControl>

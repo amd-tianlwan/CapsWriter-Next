@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CapsWriter.App/CapsWriter.App.csproj" />
+    <Project Path="src/CapsWriter.Asr/CapsWriter.Asr.csproj" />
+    <Project Path="src/CapsWriter.Core/CapsWriter.Core.csproj" />
+    <Project Path="src/CapsWriter.NativeAssets/CapsWriter.NativeAssets.csproj" />
+    <Project Path="src/CapsWriter.Platform/CapsWriter.Platform.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CapsWriter.Tests/CapsWriter.Tests.csproj" />
+    <Project Path="tests/CapsWriter.UiTests/CapsWriter.UiTests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/CapsWriter.Cli/CapsWriter.Cli.csproj" />
+  </Folder>
+</Solution>

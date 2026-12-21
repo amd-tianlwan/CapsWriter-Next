@@ -1,0 +1,42 @@
+[
+  {
+    "tokens": [],
+    "timestamps": [],
+    "formatted": "你好",
+    "out_tokens": [],
+    "out_timestamps": []
+  },
+  {
+    "tokens": [],
+    "timestamps": [],
+    "formatted": "你好",
+    "out_tokens": [],
+    "out_timestamps": []
+  },
+  {
+    "tokens": [
+      "你",
+      "好"
+    ],
+    "timestamps": [
+      0,
+      0.21
+    ],
+    "formatted": "",
+    "out_tokens": [],
+    "out_timestamps": []
+  },
+  {
+    "tokens": [
+      "你",
+      "好"
+    ],
+    "timestamps": [
+      0,
+      0.21
+    ],
+    "formatted": "",
+    "out_tokens": [],
+    "out_timestamps": []
+  }
+]

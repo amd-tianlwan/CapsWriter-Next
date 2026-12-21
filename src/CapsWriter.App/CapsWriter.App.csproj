@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>CapsWriter-Next</AssemblyName>
+    <RootNamespace>CapsWriter.App</RootNamespace>
+    <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <!-- WinForms is only used for the tray icon; avoid the implicit System.Windows.Forms usings clashing with WPF. -->
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- DPI awareness is declared in app.manifest for WPF. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <!-- Single-file publish: tools/publish.ps1 -->
+  <PropertyGroup Condition="'$(PublishSingleFile)' == 'true'">
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <PackageReference Include="WPF-UI" Version="4.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CapsWriter.Core\CapsWriter.Core.csproj" />
+    <ProjectReference Include="..\CapsWriter.Asr\CapsWriter.Asr.csproj" />
+    <ProjectReference Include="..\CapsWriter.Platform\CapsWriter.Platform.csproj" />
+    <ProjectReference Include="..\CapsWriter.NativeAssets\CapsWriter.NativeAssets.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\icon.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The WPF pen/touch stack (WISP) can hang the exit when a popup such as the tray menu had mouse capture;
+         the app needs no pen input, and touch still arrives as mouse input. -->
+    <RuntimeHostConfigurationOption Include="Switch.System.Windows.Input.Stylus.DisableStylusAndTouchSupport" Value="true" />
+  </ItemGroup>
+
+  <!-- Development builds load the native DLLs from the output folder; the published exe extracts them from CapsWriter.NativeAssets. -->
+  <ItemGroup Condition="'$(PublishSingleFile)' != 'true'">
+    <None Include="$(NativeDir)*.dll" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+</Project>

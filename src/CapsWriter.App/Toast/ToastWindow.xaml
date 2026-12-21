@@ -1,0 +1,45 @@
+<Window x:Class="CapsWriter.App.Toast.ToastWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="CapsWriter-Next" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ShowActivated="False" ResizeMode="NoResize"
+        Width="392" SizeToContent="Height" FontFamily="{StaticResource UiFont}"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" TextOptions.TextHintingMode="Fixed"
+        TextOptions.TextRenderingMode="Grayscale">
+    <!-- Nonactivating layered notifications keep their transparent outer margins and a single material surface. -->
+    <Grid x:Name="ContentRoot" Margin="16">
+        <Border CornerRadius="24" Background="{DynamicResource GlassShadowBrush}" IsHitTestVisible="False"
+                Opacity="{DynamicResource GlassShadowOpacity}">
+            <Border.Effect>
+                <DropShadowEffect Color="{DynamicResource GlassShadowColor}" BlurRadius="24" ShadowDepth="4" Opacity="1" />
+            </Border.Effect>
+        </Border>
+        <Border CornerRadius="24" Background="{DynamicResource GlassSheenBrush}" IsHitTestVisible="False"
+                Opacity="{DynamicResource GlassDecorationOpacity}" />
+        <Border CornerRadius="24" BorderThickness="1" Padding="18,14,10,18"
+                Background="{DynamicResource GlassStrongBrush}"
+                BorderBrush="{DynamicResource GlassOutlineBrush}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Image Source="pack://application:,,,/Assets/icon.ico" Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <TextBlock Grid.Column="1" Text="CapsWriter-Next" FontSize="12" VerticalAlignment="Center"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                <ui:Button Grid.Column="2" Style="{StaticResource IconButton}" Icon="{ui:SymbolIcon Dismiss16}" ToolTip="关闭"
+                           Click="OnClose" AutomationProperties.Name="关闭通知" />
+                <ui:SymbolIcon x:Name="Kind" Grid.Row="1" Symbol="Info20" FontSize="20" Margin="0,8,10,0" VerticalAlignment="Top"
+                               Foreground="{DynamicResource AccentFillColorDefaultBrush}" />
+                <TextBlock x:Name="Message" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,8,8,0" TextWrapping="Wrap"
+                           FontSize="14" LineHeight="21" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

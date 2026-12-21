@@ -1,0 +1,52 @@
+<Window x:Class="CapsWriter.App.Settings.Pages.SampleWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="听写样本" Width="940" Height="700" MinWidth="720" MinHeight="520"
+        Background="{DynamicResource ApplicationBackgroundBrush}" WindowStartupLocation="CenterOwner">
+    <DockPanel Margin="20">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+            <WrapPanel VerticalAlignment="Center">
+                <Label Target="{Binding ElementName=AppFilter}">应用</Label>
+                <TextBox x:Name="AppFilter" Width="110" VerticalContentAlignment="Center"/>
+                <Label Target="{Binding ElementName=TimeFilter}">日期或时间</Label>
+                <TextBox x:Name="TimeFilter" Width="135" VerticalContentAlignment="Center"/>
+                <Label Target="{Binding ElementName=Words}">关键词</Label>
+                <TextBox x:Name="Words" Width="135" VerticalContentAlignment="Center"/>
+                <Button Content="查找" IsDefault="True" Click="SearchClick" Margin="8,0,4,0"/>
+                <Button Content="上一条 Wave" Click="WaveClick"/>
+            </WrapPanel>
+            <TextBlock x:Name="Feedback" TextWrapping="Wrap" Margin="0,8,0,0" AutomationProperties.LiveSetting="Polite"/>
+        </StackPanel>
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="235"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <DockPanel Margin="0,0,12,0">
+                <Button DockPanel.Dock="Bottom" Content="导出匹配的评测清单…" Click="ExportClick" Margin="0,8,0,0"/>
+                <ListBox x:Name="Matches" SelectionChanged="OnSelected" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="查找结果">
+                    <ListBox.ItemTemplate><DataTemplate><StackPanel Margin="2">
+                        <TextBlock Text="{Binding Time, StringFormat={}{0:yyyy-MM-dd HH:mm:ss}}"/>
+                        <TextBlock Text="{Binding App}" FontWeight="SemiBold"/>
+                        <TextBlock Text="{Binding Output}" TextTrimming="CharacterEllipsis" MaxHeight="24"/>
+                    </StackPanel></DataTemplate></ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock x:Name="Metadata" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                    <Button x:Name="Play" Content="播放原始录音" HorizontalAlignment="Left" Click="PlayClick"/>
+                    <Label Target="{Binding ElementName=Raw}">原始识别稿</Label>
+                    <TextBox x:Name="Raw" IsReadOnly="True" TextWrapping="Wrap"/>
+                    <Label Target="{Binding ElementName=InputText}">热词和规则处理后</Label>
+                    <TextBox x:Name="InputText" IsReadOnly="True" TextWrapping="Wrap"/>
+                    <Label Target="{Binding ElementName=FinalText}">最终输出</Label>
+                    <TextBox x:Name="FinalText" IsReadOnly="True" TextWrapping="Wrap"/>
+                    <Label Target="{Binding ElementName=Heard}">出错片段</Label>
+                    <TextBox x:Name="Heard" TextWrapping="Wrap"/>
+                    <Label Target="{Binding ElementName=Expected}">这段的正确写法</Label>
+                    <TextBox x:Name="Expected" TextWrapping="Wrap" AcceptsReturn="True"/>
+                    <Button Content="保存片段标注" HorizontalAlignment="Left" Click="AnnotateClick" Margin="0,8,0,0"/>
+                    <TextBlock x:Name="Notes" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
+</Window>

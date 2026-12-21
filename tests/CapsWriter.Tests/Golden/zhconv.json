@@ -1,0 +1,27 @@
+[
+  {
+    "in": "汉语",
+    "locale": "zh-hant",
+    "out": "漢語"
+  },
+  {
+    "in": "汉语",
+    "locale": "zh-hk",
+    "out": "漢語"
+  },
+  {
+    "in": "计算机",
+    "locale": "zh-tw",
+    "out": "計算機"
+  },
+  {
+    "in": "软件",
+    "locale": "zh-tw",
+    "out": "軟體"
+  },
+  {
+    "in": "漢語",
+    "locale": "zh-cn",
+    "out": "汉语"
+  }
+]

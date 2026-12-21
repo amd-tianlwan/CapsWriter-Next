@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Developer tool: transcribe audio with the ASR core and compare against the golden data. Not shipped. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>CapsWriter.Cli</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\CapsWriter.Core\CapsWriter.Core.csproj" />
+    <ProjectReference Include="..\..\src\CapsWriter.Asr\CapsWriter.Asr.csproj" />
+    <ProjectReference Include="..\..\src\CapsWriter.Platform\CapsWriter.Platform.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="$(NativeDir)*.dll" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+</Project>

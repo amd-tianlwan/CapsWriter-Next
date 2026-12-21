@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PlatformTarget>x64</PlatformTarget>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <Version>1.13.1</Version>
+    <Product>CapsWriter-Next</Product>
+    <Company>CapsWriter-Next</Company>
+    <!-- Filled by tools/fetch-native.ps1 -->
+    <NativeDir>$(MSBuildThisFileDirectory)native\win-x64\</NativeDir>
+  </PropertyGroup>
+</Project>

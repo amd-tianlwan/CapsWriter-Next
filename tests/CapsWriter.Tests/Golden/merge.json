@@ -1,0 +1,37 @@
+[
+  {
+    "prev": "",
+    "new": "abc",
+    "out": "abc"
+  },
+  {
+    "prev": "abc",
+    "new": "",
+    "out": "abc"
+  },
+  {
+    "prev": "你好。",
+    "new": "。",
+    "out": "你好。。"
+  },
+  {
+    "prev": "。",
+    "new": "你好",
+    "out": "。你好"
+  },
+  {
+    "prev": "今天天气很好",
+    "new": "天气很好，我们出去玩",
+    "out": "今天天气很好，我们出去玩"
+  },
+  {
+    "prev": "We will run the benchmark on MI300X",
+    "new": "on MI300X tomorrow morning",
+    "out": "We will run the benchmark on MI300X tomorrow morning"
+  },
+  {
+    "prev": "一二",
+    "new": "二三",
+    "out": "一二二三"
+  }
+]

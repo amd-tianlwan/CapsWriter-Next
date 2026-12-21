@@ -1,0 +1,522 @@
+[
+  {
+    "in": "好的。",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": false,
+    "out": "好的",
+    "units": 2
+  },
+  {
+    "in": "好的。",
+    "trash_punc": "，。,.",
+    "thresh": 0,
+    "force": false,
+    "out": "好的",
+    "units": 2
+  },
+  {
+    "in": "好的。",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": true,
+    "out": "好的",
+    "units": 2
+  },
+  {
+    "in": "好的。",
+    "trash_punc": "",
+    "thresh": 8,
+    "force": false,
+    "out": "好的。",
+    "units": 2
+  },
+  {
+    "in": "好的。",
+    "trash_punc": "。",
+    "thresh": 3,
+    "force": false,
+    "out": "好的",
+    "units": 2
+  },
+  {
+    "in": "好的",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": false,
+    "out": "好的",
+    "units": 2
+  },
+  {
+    "in": "好的",
+    "trash_punc": "，。,.",
+    "thresh": 0,
+    "force": false,
+    "out": "好的",
+    "units": 2
+  },
+  {
+    "in": "好的",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": true,
+    "out": "好的",
+    "units": 2
+  },
+  {
+    "in": "好的",
+    "trash_punc": "",
+    "thresh": 8,
+    "force": false,
+    "out": "好的",
+    "units": 2
+  },
+  {
+    "in": "好的",
+    "trash_punc": "。",
+    "thresh": 3,
+    "force": false,
+    "out": "好的",
+    "units": 2
+  },
+  {
+    "in": "嗯，",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": false,
+    "out": "嗯",
+    "units": 1
+  },
+  {
+    "in": "嗯，",
+    "trash_punc": "，。,.",
+    "thresh": 0,
+    "force": false,
+    "out": "嗯",
+    "units": 1
+  },
+  {
+    "in": "嗯，",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": true,
+    "out": "嗯",
+    "units": 1
+  },
+  {
+    "in": "嗯，",
+    "trash_punc": "",
+    "thresh": 8,
+    "force": false,
+    "out": "嗯，",
+    "units": 1
+  },
+  {
+    "in": "嗯，",
+    "trash_punc": "。",
+    "thresh": 3,
+    "force": false,
+    "out": "嗯，",
+    "units": 1
+  },
+  {
+    "in": "OK.",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": false,
+    "out": "OK",
+    "units": 1
+  },
+  {
+    "in": "OK.",
+    "trash_punc": "，。,.",
+    "thresh": 0,
+    "force": false,
+    "out": "OK",
+    "units": 1
+  },
+  {
+    "in": "OK.",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": true,
+    "out": "OK",
+    "units": 1
+  },
+  {
+    "in": "OK.",
+    "trash_punc": "",
+    "thresh": 8,
+    "force": false,
+    "out": "OK.",
+    "units": 1
+  },
+  {
+    "in": "OK.",
+    "trash_punc": "。",
+    "thresh": 3,
+    "force": false,
+    "out": "OK.",
+    "units": 1
+  },
+  {
+    "in": "OK,",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": false,
+    "out": "OK",
+    "units": 1
+  },
+  {
+    "in": "OK,",
+    "trash_punc": "，。,.",
+    "thresh": 0,
+    "force": false,
+    "out": "OK",
+    "units": 1
+  },
+  {
+    "in": "OK,",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": true,
+    "out": "OK",
+    "units": 1
+  },
+  {
+    "in": "OK,",
+    "trash_punc": "",
+    "thresh": 8,
+    "force": false,
+    "out": "OK,",
+    "units": 1
+  },
+  {
+    "in": "OK,",
+    "trash_punc": "。",
+    "thresh": 3,
+    "force": false,
+    "out": "OK,",
+    "units": 1
+  },
+  {
+    "in": "Yes",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": false,
+    "out": "Yes",
+    "units": 1
+  },
+  {
+    "in": "Yes",
+    "trash_punc": "，。,.",
+    "thresh": 0,
+    "force": false,
+    "out": "Yes",
+    "units": 1
+  },
+  {
+    "in": "Yes",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": true,
+    "out": "Yes",
+    "units": 1
+  },
+  {
+    "in": "Yes",
+    "trash_punc": "",
+    "thresh": 8,
+    "force": false,
+    "out": "Yes",
+    "units": 1
+  },
+  {
+    "in": "Yes",
+    "trash_punc": "。",
+    "thresh": 3,
+    "force": false,
+    "out": "Yes",
+    "units": 1
+  },
+  {
+    "in": "。",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": false,
+    "out": "。",
+    "units": 0
+  },
+  {
+    "in": "。",
+    "trash_punc": "，。,.",
+    "thresh": 0,
+    "force": false,
+    "out": "。",
+    "units": 0
+  },
+  {
+    "in": "。",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": true,
+    "out": "。",
+    "units": 0
+  },
+  {
+    "in": "。",
+    "trash_punc": "",
+    "thresh": 8,
+    "force": false,
+    "out": "。",
+    "units": 0
+  },
+  {
+    "in": "。",
+    "trash_punc": "。",
+    "thresh": 3,
+    "force": false,
+    "out": "。",
+    "units": 0
+  },
+  {
+    "in": "，",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": false,
+    "out": "，",
+    "units": 0
+  },
+  {
+    "in": "，",
+    "trash_punc": "，。,.",
+    "thresh": 0,
+    "force": false,
+    "out": "，",
+    "units": 0
+  },
+  {
+    "in": "，",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": true,
+    "out": "，",
+    "units": 0
+  },
+  {
+    "in": "，",
+    "trash_punc": "",
+    "thresh": 8,
+    "force": false,
+    "out": "，",
+    "units": 0
+  },
+  {
+    "in": "，",
+    "trash_punc": "。",
+    "thresh": 3,
+    "force": false,
+    "out": "，",
+    "units": 0
+  },
+  {
+    "in": "a。",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": false,
+    "out": "a",
+    "units": 1
+  },
+  {
+    "in": "a。",
+    "trash_punc": "，。,.",
+    "thresh": 0,
+    "force": false,
+    "out": "a",
+    "units": 1
+  },
+  {
+    "in": "a。",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": true,
+    "out": "a",
+    "units": 1
+  },
+  {
+    "in": "a。",
+    "trash_punc": "",
+    "thresh": 8,
+    "force": false,
+    "out": "a。",
+    "units": 1
+  },
+  {
+    "in": "a。",
+    "trash_punc": "。",
+    "thresh": 3,
+    "force": false,
+    "out": "a",
+    "units": 1
+  },
+  {
+    "in": "这是一个很长很长的句子，超过了八个字。",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": false,
+    "out": "这是一个很长很长的句子，超过了八个字。",
+    "units": 17
+  },
+  {
+    "in": "这是一个很长很长的句子，超过了八个字。",
+    "trash_punc": "，。,.",
+    "thresh": 0,
+    "force": false,
+    "out": "这是一个很长很长的句子，超过了八个字",
+    "units": 17
+  },
+  {
+    "in": "这是一个很长很长的句子，超过了八个字。",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": true,
+    "out": "这是一个很长很长的句子，超过了八个字",
+    "units": 17
+  },
+  {
+    "in": "这是一个很长很长的句子，超过了八个字。",
+    "trash_punc": "",
+    "thresh": 8,
+    "force": false,
+    "out": "这是一个很长很长的句子，超过了八个字。",
+    "units": 17
+  },
+  {
+    "in": "这是一个很长很长的句子，超过了八个字。",
+    "trash_punc": "。",
+    "thresh": 3,
+    "force": false,
+    "out": "这是一个很长很长的句子，超过了八个字。",
+    "units": 17
+  },
+  {
+    "in": "Hello world, this is a long English sentence.",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": false,
+    "out": "Hello world, this is a long English sentence",
+    "units": 8
+  },
+  {
+    "in": "Hello world, this is a long English sentence.",
+    "trash_punc": "，。,.",
+    "thresh": 0,
+    "force": false,
+    "out": "Hello world, this is a long English sentence",
+    "units": 8
+  },
+  {
+    "in": "Hello world, this is a long English sentence.",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": true,
+    "out": "Hello world, this is a long English sentence",
+    "units": 8
+  },
+  {
+    "in": "Hello world, this is a long English sentence.",
+    "trash_punc": "",
+    "thresh": 8,
+    "force": false,
+    "out": "Hello world, this is a long English sentence.",
+    "units": 8
+  },
+  {
+    "in": "Hello world, this is a long English sentence.",
+    "trash_punc": "。",
+    "thresh": 3,
+    "force": false,
+    "out": "Hello world, this is a long English sentence.",
+    "units": 8
+  },
+  {
+    "in": "1234567890。",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": false,
+    "out": "1234567890",
+    "units": 1
+  },
+  {
+    "in": "1234567890。",
+    "trash_punc": "，。,.",
+    "thresh": 0,
+    "force": false,
+    "out": "1234567890",
+    "units": 1
+  },
+  {
+    "in": "1234567890。",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": true,
+    "out": "1234567890",
+    "units": 1
+  },
+  {
+    "in": "1234567890。",
+    "trash_punc": "",
+    "thresh": 8,
+    "force": false,
+    "out": "1234567890。",
+    "units": 1
+  },
+  {
+    "in": "1234567890。",
+    "trash_punc": "。",
+    "thresh": 3,
+    "force": false,
+    "out": "1234567890",
+    "units": 1
+  },
+  {
+    "in": "第一行\n",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": false,
+    "out": "第一行\n",
+    "units": 3
+  },
+  {
+    "in": "第一行\n",
+    "trash_punc": "，。,.",
+    "thresh": 0,
+    "force": false,
+    "out": "第一行\n",
+    "units": 3
+  },
+  {
+    "in": "第一行\n",
+    "trash_punc": "，。,.",
+    "thresh": 8,
+    "force": true,
+    "out": "第一行\n",
+    "units": 3
+  },
+  {
+    "in": "第一行\n",
+    "trash_punc": "",
+    "thresh": 8,
+    "force": false,
+    "out": "第一行\n",
+    "units": 3
+  },
+  {
+    "in": "第一行\n",
+    "trash_punc": "。",
+    "thresh": 3,
+    "force": false,
+    "out": "第一行\n",
+    "units": 3
+  }
+]

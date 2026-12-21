@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>CapsWriter.Asr</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Managed API only; onnxruntime.dll and DirectML.dll come from native\win-x64 (tools/fetch-native.ps1). -->
+    <PackageReference Include="Microsoft.ML.OnnxRuntime.Managed" Version="1.24.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CapsWriter.Core\CapsWriter.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="CapsWriter.Tests" />
+    <InternalsVisibleTo Include="CapsWriter.Cli" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>CapsWriter.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\**\*" LogicalName="CapsWriter.Core.Resources.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="CapsWriter.Tests" />
+    <!-- The evaluation counts what the proofreading check refuses and why. -->
+    <InternalsVisibleTo Include="CapsWriter.LlmEval" />
+  </ItemGroup>
+
+</Project>

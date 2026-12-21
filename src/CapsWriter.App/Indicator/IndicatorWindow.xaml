@@ -1,0 +1,31 @@
+<Window x:Class="CapsWriter.App.Indicator.IndicatorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:CapsWriter.App.Indicator"
+        Title="CapsWriter-Next" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ShowActivated="False" Focusable="False"
+        ResizeMode="NoResize" SizeToContent="Manual" Width="240" Height="80" FontFamily="{StaticResource UiFont}"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" TextOptions.TextHintingMode="Fixed"
+        TextOptions.TextRenderingMode="Grayscale">
+    <Grid x:Name="BodyLayer" Margin="18">
+        <!-- The shadow is its own shape behind the capsule: an effect on the capsule would draw its text into a bitmap
+             first and blur it. -->
+        <Border x:Name="SurfaceShadow" CornerRadius="22" Background="{DynamicResource GlassCapsuleBrush}">
+            <Border.Effect>
+                <DropShadowEffect Color="{DynamicResource GlassShadowColor}" BlurRadius="18" ShadowDepth="3" Opacity="{DynamicResource GlassShadowOpacity}" />
+            </Border.Effect>
+        </Border>
+        <Border x:Name="SurfaceOutline" CornerRadius="22" Background="Transparent"
+                BorderBrush="{DynamicResource GlassRimBrush}" BorderThickness="1">
+            <Grid>
+                <Border x:Name="SurfaceSheen" CornerRadius="21" Background="{DynamicResource GlassSheenBrush}" IsHitTestVisible="False"
+                        Opacity="{DynamicResource GlassDecorationOpacity}" />
+                <Border x:Name="SurfaceInnerEdge" CornerRadius="20" BorderBrush="{DynamicResource GlassEdgeBrush}" BorderThickness="0,0,0,1"
+                        IsHitTestVisible="False" Opacity="{DynamicResource GlassDecorationOpacity}" />
+            </Grid>
+        </Border>
+        <Grid x:Name="ContentLayers" ClipToBounds="True" UseLayoutRounding="False">
+            <local:CapsuleView x:Name="Capsule" HorizontalAlignment="Center" />
+        </Grid>
+    </Grid>
+</Window>

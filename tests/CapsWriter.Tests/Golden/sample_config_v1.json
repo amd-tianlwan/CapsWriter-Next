@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "setupCompleted": true,
+  "general": {
+    "autoStart": true,
+    "saveAudio": true
+  },
+  "hotkeys": {
+    "bindings": [
+      {
+        "key": "alt_gr",
+        "mode": "Toggle",
+        "suppress": true
+      },
+      {
+        "key": "x2",
+        "mode": "Hold",
+        "suppress": true
+      }
+    ]
+  },
+  "recognition": {
+    "useDirectML": true,
+    "useGpuDecoder": true,
+    "segmentSeconds": 64,
+    "overlapSeconds": 4
+  },
+  "llm": {
+    "enabled": true,
+    "toastFirstTokenSeconds": 5
+  },
+  "roles": [],
+  "output": {
+    "paste": true,
+    "pasteApps": [
+      "demo.exe"
+    ]
+  },
+  "glossary": {
+    "entries": [
+      {
+        "names": [
+          "Python"
+        ],
+        "aliases": [
+          "派森"
+        ]
+      },
+      {
+        "names": [
+          "GitHub"
+        ],
+        "aliases": [
+          "Git Hub"
+        ]
+      }
+    ],
+    "learned": [
+      {
+        "names": [
+          "PyTorch"
+        ],
+        "aliases": [
+          "Pie Torch"
+        ],
+        "note": "示例词条"
+      }
+    ]
+  },
+  "hotwords": {
+    "rules": [
+      {
+        "pattern": "毫安时",
+        "replacement": "mAh"
+      }
+    ]
+  }
+}

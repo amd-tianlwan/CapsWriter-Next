@@ -1,0 +1,12 @@
+<Window x:Class="CapsWriter.App.Indicator.IndicatorActionsWindow"
+        x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:CapsWriter.App.Indicator"
+        Title="CapsWriter-Next 操作" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ShowActivated="False" Focusable="False"
+        WindowStartupLocation="Manual" ResizeMode="NoResize" SizeToContent="Manual" Width="124" Height="28"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" TextOptions.TextHintingMode="Fixed"
+        TextOptions.TextRenderingMode="Grayscale">
+    <local:CapsuleActionsView x:Name="Actions" HorizontalAlignment="Left" VerticalAlignment="Top" />
+</Window>

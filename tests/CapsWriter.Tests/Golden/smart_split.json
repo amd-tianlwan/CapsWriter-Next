@@ -1,0 +1,46 @@
+[
+  {
+    "in": "Dr. Smith went to Washington. He said hi.",
+    "out": "Dr. Smith went to Washington. \nHe said hi."
+  },
+  {
+    "in": "Philip H. Wang is here. Nice to meet you!",
+    "out": "Philip H. Wang is here. \nNice to meet you!"
+  },
+  {
+    "in": "Pi is 3.14, roughly. OK?",
+    "out": "Pi is 3.14, roughly. \nOK?"
+  },
+  {
+    "in": "第一句。第二句？第三句，还有更多的内容，以及更多的更多的内容。",
+    "out": "第一句。\n第二句？\n第三句，还有更多的内容，以及更多的更多的内容。"
+  },
+  {
+    "in": "短，句子。",
+    "out": "短，句子。"
+  },
+  {
+    "in": "Hello, world, this is a test, really.",
+    "out": "Hello, world, this is a test, really."
+  },
+  {
+    "in": "一二三，四五六七八九，十。",
+    "out": "一二三，四五六七八九，十。"
+  },
+  {
+    "in": "etc. and so on.",
+    "out": "etc. and so on."
+  },
+  {
+    "in": "vs. them",
+    "out": "vs. them"
+  },
+  {
+    "in": "没有标点的一句话",
+    "out": "没有标点的一句话"
+  },
+  {
+    "in": "",
+    "out": ""
+  }
+]

@@ -1,0 +1,60 @@
+<UserControl x:Class="CapsWriter.App.Settings.Pages.GeneralPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:controls="clr-namespace:CapsWriter.App.Controls">
+    <StackPanel Margin="28,24,28,32">
+        <TextBlock Text="通用" Style="{StaticResource PageTitle}" />
+        <TextBlock Text="按你的习惯设置外观、启动方式和本机语音识别。" Style="{StaticResource PageSubtitle}" />
+
+        <TextBlock Text="日常使用" Style="{StaticResource SectionLabel}" Margin="0,0,0,8" />
+        <Border Style="{StaticResource SettingsCard}">
+            <StackPanel>
+                <controls:SettingRow IsFirst="True" Title="开机自动启动" Description="登录 Windows 后在后台运行，托盘里能找到它">
+                    <ui:ToggleSwitch x:Name="AutoStartSwitch" OnContent="开" OffContent="关" LabelPosition="Left" Checked="OnAutoStartChanged" Unchecked="OnAutoStartChanged"
+                                     AutomationProperties.Name="开机自动启动" />
+                </controls:SettingRow>
+                <controls:SettingRow Title="外观" Description="跟随 Windows，或固定浅色、深色">
+                    <ComboBox x:Name="ThemeBox" Width="150" SelectionChanged="OnThemeChanged" AutomationProperties.Name="外观">
+                        <ComboBoxItem Content="跟随系统" Tag="System" />
+                        <ComboBoxItem Content="浅色" Tag="Light" />
+                        <ComboBoxItem Content="深色" Tag="Dark" />
+                    </ComboBox>
+                </controls:SettingRow>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Text="本机语音识别" Style="{StaticResource SectionLabel}" />
+        <Border Style="{StaticResource SettingsCard}">
+            <StackPanel>
+                <controls:SettingRow IsFirst="True" Title="模型位置">
+                    <controls:SettingRow.Footer>
+                        <TextBlock x:Name="ModelDirText" Style="{StaticResource SecondaryText}" />
+                    </controls:SettingRow.Footer>
+                    <ui:Button Content="更改" Click="OnChangeModelDir" />
+                </controls:SettingRow>
+                <controls:SettingRow Title="显卡加速" Description="用显卡运行语音模型，识别更快；修改后重启程序生效">
+                    <ui:ToggleSwitch x:Name="GpuSwitch" OnContent="开" OffContent="关" LabelPosition="Left" Checked="OnGpuChanged" Unchecked="OnGpuChanged"
+                                     AutomationProperties.Name="显卡加速" />
+                </controls:SettingRow>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Text="使用引导" Style="{StaticResource SectionLabel}" />
+        <Border Style="{StaticResource SettingsCard}">
+            <controls:SettingRow IsFirst="True" Title="重新走一遍设置" Description="依次检查模型、麦克风、快捷键与 AI 服务，再练习听写和语音修改">
+                <ui:Button Content="重新运行" Click="OnRunWizard" />
+            </controls:SettingRow>
+        </Border>
+
+        <TextBlock Text="关于" Style="{StaticResource SectionLabel}" />
+        <Border Style="{StaticResource SettingsCard}">
+            <controls:SettingRow x:Name="AboutRow" IsFirst="True" Title="CapsWriter-Next" Description="可选本机千问识别或 Codex 云端转录，支持润色与词库学习">
+                <WrapPanel>
+                    <ui:Button Content="打开目录" Click="OnOpenFolder" />
+                    <ui:Button Content="打开日志" Margin="8,0,0,0" Click="OnOpenLog" />
+                </WrapPanel>
+            </controls:SettingRow>
+        </Border>
+    </StackPanel>
+</UserControl>

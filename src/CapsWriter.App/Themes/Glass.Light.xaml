@@ -1,0 +1,39 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="SettingsPanelBrush" Color="#D9FFFFFF" />
+    <SolidColorBrush x:Key="SettingsSidebarBrush" Color="#ADF0F3F8" />
+    <SolidColorBrush x:Key="SettingsInputBrush" Color="#FAFFFFFF" />
+    <SolidColorBrush x:Key="SettingsInputBorderBrush" Color="#8A8799B1" />
+    <SolidColorBrush x:Key="SettingsNavSelectedBrush" Color="#DFEAFB" />
+    <SolidColorBrush x:Key="SettingsNavSelectedTextBrush" Color="#104DAA" />
+    <SolidColorBrush x:Key="GlassTextBrush" Color="#17233B" />
+    <SolidColorBrush x:Key="GlassSecondaryTextBrush" Color="#52627B" />
+    <SolidColorBrush x:Key="GlassTertiaryTextBrush" Color="#68768C" />
+    <SolidColorBrush x:Key="GlassAccentBrush" Color="#1465E8" />
+    <SolidColorBrush x:Key="GlassAccentTextBrush" Color="White" />
+    <SolidColorBrush x:Key="GlassAccentSoftBrush" Color="#141465E8" />
+    <SolidColorBrush x:Key="GlassCanvasBrush" Color="#1FF6F7FA" />
+    <SolidColorBrush x:Key="GlassSurfaceBrush" Color="#00FFFFFF" />
+    <SolidColorBrush x:Key="GlassStrongBrush" Color="#1FF7F8FA" />
+    <SolidColorBrush x:Key="GlassMenuBrush" Color="#FFF7F8FA" />
+    <SolidColorBrush x:Key="GlassControlBrush" Color="#20FFFFFF" />
+    <SolidColorBrush x:Key="GlassHoverBrush" Color="#32FFFFFF" />
+    <SolidColorBrush x:Key="GlassSelectedBrush" Color="#40FFFFFF" />
+    <SolidColorBrush x:Key="GlassSelectedTextBrush" Color="#17233B" />
+    <SolidColorBrush x:Key="GlassHairlineBrush" Color="#18293348" />
+    <SolidColorBrush x:Key="GlassFocusBrush" Color="#1465E8" />
+    <SolidColorBrush x:Key="GlassShadowBrush" Color="#243D66" />
+    <SolidColorBrush x:Key="GlassOverlayBrush" Color="#1FFFFFFF" />
+    <SolidColorBrush x:Key="GlassCapsuleBrush" Color="#CCF3F5F8" />
+    <SolidColorBrush x:Key="GlassOverlayFallbackBrush" Color="#D9F3F5F8" />
+    <SolidColorBrush x:Key="GlassOverlayTextBrush" Color="#17233B" />
+    <SolidColorBrush x:Key="GlassOverlayWarningBrush" Color="#A71D2A" />
+    <SolidColorBrush x:Key="GlassOverlaySecondaryTextBrush" Color="#39465A" />
+    <SolidColorBrush x:Key="GlassOverlayControlBrush" Color="#25FFFFFF" />
+    <SolidColorBrush x:Key="GlassOverlayHoverBrush" Color="#42FFFFFF" />
+    <SolidColorBrush x:Key="GlassOverlayOutlineBrush" Color="#4CFFFFFF" />
+    <SolidColorBrush x:Key="GlassOutlineBrush" Color="#38FFFFFF" />
+    <SolidColorBrush x:Key="GlassRimBrush" Color="#4CFFFFFF" />
+    <SolidColorBrush x:Key="GlassEdgeBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="GlassSheenBrush" Color="Transparent" />
+</ResourceDictionary>

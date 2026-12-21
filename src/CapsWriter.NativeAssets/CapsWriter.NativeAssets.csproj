@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Resource-only assembly that carries the native DLLs inside the single-file exe.
+       It is loaded only when %LOCALAPPDATA%\CapsWriter-Next\runtime\<version> needs to be (re)extracted. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>CapsWriter.NativeAssets</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="$(NativeDir)*.dll" LogicalName="native/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <Target Name="CheckNativeDir" BeforeTargets="BeforeBuild">
+    <Error Condition="!Exists('$(NativeDir)llama.dll')" Text="Native dependencies are missing. Run tools\fetch-native.ps1 first." />
+  </Target>
+
+</Project>

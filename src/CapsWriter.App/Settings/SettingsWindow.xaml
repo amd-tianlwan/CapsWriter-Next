@@ -1,0 +1,111 @@
+<ui:FluentWindow x:Class="CapsWriter.App.Settings.SettingsWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xmlns:controls="clr-namespace:CapsWriter.App.Controls"
+                 xmlns:pages="clr-namespace:CapsWriter.App.Settings.Pages"
+                 Title="CapsWriter-Next 设置" Width="1060" Height="780" MinWidth="780" MinHeight="540"
+                 WindowStartupLocation="CenterScreen" ExtendsContentIntoTitleBar="True"
+                 WindowBackdropType="None" WindowCornerPreference="Round" Style="{StaticResource GlassWindowStyle}"
+                 UseLayoutRounding="True" SnapsToDevicePixels="True"
+                 TextOptions.TextFormattingMode="Display" TextOptions.TextHintingMode="Fixed"
+                 FontFamily="{StaticResource UiFont}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <controls:GlassBackdrop Grid.RowSpan="2" />
+
+        <ui:TitleBar Title="CapsWriter-Next" ShowMaximize="True" CloseWindowByDoubleClickOnIcon="False">
+            <ui:TitleBar.Icon>
+                <ui:ImageIcon Source="pack://application:,,,/Assets/icon.ico" />
+            </ui:TitleBar.Icon>
+        </ui:TitleBar>
+
+        <TabControl x:Name="Tabs" Grid.Row="1" Style="{StaticResource NavTabControl}">
+            <TabItem Header="语音输入" Tag="voice" controls:Nav.Symbol="Mic24" AutomationProperties.Name="语音输入">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" MaxWidth="960" />
+                        </Grid.ColumnDefinitions>
+                        <pages:VoicePage x:Name="Voice" />
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="词典" Tag="dictionary" controls:Nav.Symbol="Book24" AutomationProperties.Name="词典">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" MaxWidth="960" />
+                        </Grid.ColumnDefinitions>
+                        <pages:DictionaryPage x:Name="Dictionary" />
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="语音记录" Tag="history" controls:Nav.Symbol="History24" AutomationProperties.Name="语音记录">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" MaxWidth="960" />
+                        </Grid.ColumnDefinitions>
+                        <pages:HistoryPage x:Name="History" />
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="文件转录" Tag="files" controls:Nav.Symbol="DocumentText24" AutomationProperties.Name="文件转录">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" MaxWidth="960" />
+                        </Grid.ColumnDefinitions>
+                        <pages:FilesPage x:Name="Files" />
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="通用" Tag="general" controls:Nav.Symbol="Settings24" AutomationProperties.Name="通用">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" MaxWidth="960" />
+                        </Grid.ColumnDefinitions>
+                        <pages:GeneralPage x:Name="General" />
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <!-- Result of an action ("已保存", "已删除 … 撤销"): a small pill at the bottom, like the design. The shadow is its own
+             shape behind the pill, so the text is not drawn through the effect (which blurs it). -->
+        <Grid x:Name="Message" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="200,0,16,24"
+              Visibility="Collapsed" AutomationProperties.LiveSetting="Polite">
+            <Border CornerRadius="24" Background="{DynamicResource GlassOverlayBrush}">
+                <Border.Effect>
+                    <DropShadowEffect Color="{DynamicResource GlassShadowColor}" BlurRadius="16" ShadowDepth="2" Opacity="{DynamicResource GlassShadowOpacity}" />
+                </Border.Effect>
+            </Border>
+            <Border Padding="18,12" CornerRadius="24" Background="{DynamicResource GlassOverlayBrush}"
+                    BorderThickness="1" BorderBrush="{DynamicResource GlassOverlayOutlineBrush}">
+                <StackPanel Orientation="Horizontal">
+                    <ui:SymbolIcon x:Name="MessageIcon" Symbol="ErrorCircle20" FontSize="16" Margin="0,0,8,0" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource SystemFillColorCriticalBrush}" Visibility="Collapsed" />
+                    <TextBlock x:Name="MessageText" MaxWidth="560" TextWrapping="Wrap" VerticalAlignment="Center"
+                               Foreground="{DynamicResource GlassOverlayTextBrush}" />
+                    <Button x:Name="MessageAction" Margin="14,0,0,0" Cursor="Hand" Visibility="Collapsed" Click="OnMessageAction"
+                            Foreground="{DynamicResource GlassOverlayTextBrush}">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <TextBlock Text="{TemplateBinding Content}" FontWeight="SemiBold" TextDecorations="Underline"
+                                           Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" />
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <ui:ContentDialogHost x:Name="DialogHost" Grid.RowSpan="2" />
+    </Grid>
+</ui:FluentWindow>
